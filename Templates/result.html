@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Result - UPI Fraud Detection</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+  <style>
+    body {
+      background-image: url("{{ url_for('static', filename='bg_result.jpg') }}");
+      background-size: cover;
+      background-position: center;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      backdrop-filter: blur(2px);
+    }
+
+    .result-box {
+      max-width: 600px;
+      margin: 100px auto;
+      padding: 40px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      background-color: rgba(255, 255, 255, 0.8);
+    }
+
+    .fraud {
+      background-color: #ffe6e6;
+      border: 2px solid #ff4d4d;
+      color: #c10000;
+    }
+
+    .safe {
+      background-color: #e6ffe6;
+      border: 2px solid #33cc33;
+      color: #006600;
+    }
+
+    .icon {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+
+    .btn-small {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  {% include 'navbar.html' %}
+
+  <div class="result-box animate__animated animate__fadeIn 
+              {% if status == 'fraud' %} fraud {% else %} safe {% endif %}">
+
+    {% if status == 'fraud' %}
+      <div class="icon"></div>
+      <h2>Warning: Fraudulent Transaction Detected!</h2>
+      <p>This transaction appears suspicious based on its characteristics.</p>
+    {% else %}
+      <div class="icon"></div>
+      <h2> Transaction Looks Safe!</h2>
+      <p>No fraud detected in this UPI transaction.</p>
+    {% endif %}
+
+    <a href="/" class="btn btn-outline-primary btn-sm btn-small"> Go Home</a>
+    <a href="/index" class="btn btn-primary btn-sm btn-small">Try Another</a>
+  </div>
+
+</body>
+</html>
